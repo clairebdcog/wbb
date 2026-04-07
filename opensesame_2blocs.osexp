@@ -1,0 +1,456 @@
+---
+API: 3
+OpenSesame: 4.1.8
+Platform: posix
+---
+set width 1024
+set title "Nouvelle expérience"
+set subject_parity even
+set subject_nr 0
+set start experiment
+set sound_sample_size -16
+set sound_freq 48000
+set sound_channels 2
+set sound_buf_size 1024
+set sampler_backend legacy
+set round_decimals 2
+set mouse_backend legacy
+set keyboard_backend legacy
+set height 768
+set fullscreen no
+set form_clicks no
+set foreground white
+set font_underline no
+set font_size 18
+set font_italic False
+set font_family mono
+set font_bold False
+set experiment_path "/home/utilisateur/Bureau"
+set disable_garbage_collection True
+set description "The main experiment item"
+set color_backend legacy
+set clock_backend legacy
+set canvas_backend legacy
+set background "#3d3846"
+
+define loop bloc1_loop
+	set source table
+	set repeat 1
+	set order sequential
+	set description "Exécute à plusieurs reprises un autre élément"
+	set cycles 40
+	set continuous no
+	set break_if_on_first yes
+	set break_if False
+	setcycle 0 trial_num 0
+	setcycle 1 trial_num 1
+	setcycle 2 trial_num 2
+	setcycle 3 trial_num 3
+	setcycle 4 trial_num 4
+	setcycle 5 trial_num 5
+	setcycle 6 trial_num 6
+	setcycle 7 trial_num 7
+	setcycle 8 trial_num 8
+	setcycle 9 trial_num 9
+	setcycle 10 trial_num 10
+	setcycle 11 trial_num 11
+	setcycle 12 trial_num 12
+	setcycle 13 trial_num 13
+	setcycle 14 trial_num 14
+	setcycle 15 trial_num 15
+	setcycle 16 trial_num 16
+	setcycle 17 trial_num 17
+	setcycle 18 trial_num 18
+	setcycle 19 trial_num 19
+	setcycle 20 trial_num 20
+	setcycle 21 trial_num 21
+	setcycle 22 trial_num 22
+	setcycle 23 trial_num 23
+	setcycle 24 trial_num 24
+	setcycle 25 trial_num 25
+	setcycle 26 trial_num 26
+	setcycle 27 trial_num 27
+	setcycle 28 trial_num 28
+	setcycle 29 trial_num 29
+	setcycle 30 trial_num 30
+	setcycle 31 trial_num 31
+	setcycle 32 trial_num 32
+	setcycle 33 trial_num 33
+	setcycle 34 trial_num 34
+	setcycle 35 trial_num 35
+	setcycle 36 trial_num 36
+	setcycle 37 trial_num 37
+	setcycle 38 trial_num 38
+	setcycle 39 trial_num 39
+	run trial_sequence
+
+define loop bloc2_loop
+	set source table
+	set repeat 1
+	set order sequential
+	set description "Exécute à plusieurs reprises un autre élément"
+	set cycles 40
+	set continuous no
+	set break_if_on_first yes
+	set break_if False
+	setcycle 0 trial_num 0
+	setcycle 1 trial_num 1
+	setcycle 2 trial_num 2
+	setcycle 3 trial_num 3
+	setcycle 4 trial_num 4
+	setcycle 5 trial_num 5
+	setcycle 6 trial_num 6
+	setcycle 7 trial_num 7
+	setcycle 8 trial_num 8
+	setcycle 9 trial_num 9
+	setcycle 10 trial_num 10
+	setcycle 11 trial_num 11
+	setcycle 12 trial_num 12
+	setcycle 13 trial_num 13
+	setcycle 14 trial_num 14
+	setcycle 15 trial_num 15
+	setcycle 16 trial_num 16
+	setcycle 17 trial_num 17
+	setcycle 18 trial_num 18
+	setcycle 19 trial_num 19
+	setcycle 20 trial_num 20
+	setcycle 21 trial_num 21
+	setcycle 22 trial_num 22
+	setcycle 23 trial_num 23
+	setcycle 24 trial_num 24
+	setcycle 25 trial_num 25
+	setcycle 26 trial_num 26
+	setcycle 27 trial_num 27
+	setcycle 28 trial_num 28
+	setcycle 29 trial_num 29
+	setcycle 30 trial_num 30
+	setcycle 31 trial_num 31
+	setcycle 32 trial_num 32
+	setcycle 33 trial_num 33
+	setcycle 34 trial_num 34
+	setcycle 35 trial_num 35
+	setcycle 36 trial_num 36
+	setcycle 37 trial_num 37
+	setcycle 38 trial_num 38
+	setcycle 39 trial_num 39
+	run trial_sequence_2
+
+define inline_script cleanup
+	set description "Exécute du code Python"
+	___run__
+	import socket
+	
+	# Fermer la connexion avec le script Wii Board
+	if wii_socket:
+	    try:
+	        wii_socket.close()
+	        print("✓ Connexion Wii Board fermée")
+	    except:
+	        pass
+	
+	print(f"\n✓✓✓ EXPÉRIENCE TERMINÉE ✓✓✓")
+	print(f"{var.current_trial_num} trials effectués sur {var.total_trials}")
+	print(f"Participant {var.subject_nr} - Ordre: {var.bloc1_type} PUIS {var.bloc2_type}")
+	__end__
+	set _prepare ""
+
+define keyboard_response continue_bloc2
+	set timeout infinite
+	set flush yes
+	set event_type keypress
+	set duration keypress
+	set description "Collecte les réponses du clavier"
+	set allowed_responses SPACE
+
+define sketchpad execute
+	set duration 4000
+	set description "Affiche les stimuli"
+	draw textline center=1 color=green font_bold=no font_family=mono font_italic=no font_size=18 html=yes show_if=True text="EXECUTEZ !" x=0 y=0 z_index=0
+
+define sketchpad executing
+	set duration 4000
+	set description "Affiche les stimuli"
+	draw textline center=1 color=grenn font_bold=no font_family=mono font_italic=no font_size=18 html=yes show_if=True text="EXECUTEZ !" x=0 y=0 z_index=0
+
+define sequence experiment
+	set flush_keyboard yes
+	set description "Lance un certain nombre d'éléments en séquence"
+	run init_experiment True
+	run welcome_sketchpad True
+	run wait_start True
+	run intro_bloc1 True
+	run start_bloc1 True
+	run bloc1_loop True
+	run pause_between_blocs True
+	run continue_bloc2 True
+	run intro_bloc2 True
+	run start_bloc2 True
+	run bloc2_loop True
+	run cleanup True
+	run getting_started True
+
+define notepad getting_started
+	__note__
+	Welcome to OpenSesame 4.1 "Neonatal Nightingale"!
+	If you are new to OpenSesame, it is a good idea to follow one of the tutorials,
+	which can be found on the documentation site:
+	- <http://osdoc.cogsci.nl/>
+	You can also check out the examples. These can be opened via:
+	- Menu -> Tools -> Example experiments.
+	And feel free to ask for help on the forum:
+	- <http://forum.cogsci.nl/>
+	Have fun with OpenSesame!
+	__end__
+	set description "A simple notepad to document your experiment. This plug-in does nothing."
+
+define inline_script init_experiment
+	set description "Exécute du code Python"
+	___run__
+	import socket
+	import random
+	
+	# Demander l'ID participant
+	participant_id = var.subject_nr  # OpenSesame récupère automatiquement le numéro
+	
+	# Déterminer l'ordre des blocs selon pair/impair
+	if participant_id % 2 == 0:
+	    # Participant PAIR → Mouvement PUIS Imagerie
+	    bloc_order = ['mouvement_reel', 'imagerie']
+	    print(f"Participant {participant_id} (PAIR) → Ordre: Mouvement réel PUIS Imagerie")
+	else:
+	    # Participant IMPAIR → Imagerie PUIS Mouvement
+	    bloc_order = ['imagerie', 'mouvement_reel']
+	    print(f"Participant {participant_id} (IMPAIR) → Ordre: Imagerie PUIS Mouvement réel")
+	
+	# Connexion au script Wii Board
+	try:
+	    wii_socket = socket.socket(socket.AF_INET, socket.SOCK_STREAM)
+	    wii_socket.connect(('localhost', 12345))
+	    print("✓ Connecté au script Wii Board")
+	except Exception as e:
+	    print(f"❌ Erreur connexion Wii Board: {e}")
+	    print("VÉRIFIEZ que le script Python est bien lancé AVANT OpenSesame!")
+	    wii_socket = None
+	
+	# Créer les trials pour BLOC 1
+	bloc1_type = bloc_order[0]
+	bloc1_trials = []
+	
+	if bloc1_type == 'mouvement_reel':
+	    bloc1_trials = ['mouvement_reel_droit'] * 20 + ['mouvement_reel_gauche'] * 20
+	else:  # imagerie
+	    bloc1_trials = ['imagerie_droit'] * 20 + ['imagerie_gauche'] * 20
+	
+	random.shuffle(bloc1_trials)
+	
+	# Créer les trials pour BLOC 2
+	bloc2_type = bloc_order[1]
+	bloc2_trials = []
+	
+	if bloc2_type == 'mouvement_reel':
+	    bloc2_trials = ['mouvement_reel_droit'] * 20 + ['mouvement_reel_gauche'] * 20
+	else:  # imagerie
+	    bloc2_trials = ['imagerie_droit'] * 20 + ['imagerie_gauche'] * 20
+	
+	random.shuffle(bloc2_trials)
+	
+	# Sauvegarder dans les variables expérimentales
+	var.bloc1_type = bloc1_type
+	var.bloc2_type = bloc2_type
+	var.bloc1_trials = bloc1_trials
+	var.bloc2_trials = bloc2_trials
+	var.current_trial_num = 0
+	var.total_trials = len(bloc1_trials) + len(bloc2_trials)
+	
+	print(f"\n✓ BLOCS CRÉÉS:")
+	print(f"  BLOC 1 ({bloc1_type}): {len(bloc1_trials)} trials")
+	print(f"  BLOC 2 ({bloc2_type}): {len(bloc2_trials)} trials")
+	print(f"  TOTAL: {var.total_trials} trials")
+	
+	# Initialiser les variables pour éviter les erreurs de sketchpad
+	var.consigne = "En attente..."
+	var.consigne_courte = ""
+	var.condition = ""
+	var.trial_num_display = 0
+	var.bloc_num = 0
+	__end__
+	set _prepare ""
+
+define sketchpad instruction
+	set duration 2000
+	set description "Affiche les stimuli"
+	draw textline center=1 color=white font_bold=no font_family=mono font_italic=no font_size=18 html=yes show_if=True text="[consigne]" x=0 y=0 z_index=0
+
+define sketchpad instructions
+	set duration 2000
+	set description instruuction
+	draw textline center=1 color=white font_bold=no font_family=mono font_italic=no font_size=18 html=yes show_if=True text="[consigne]" x=0 y=0 z_index=0
+
+define sketchpad intro_bloc1
+	set duration 0
+	set description "Affiche les stimuli"
+	draw textline center=1 color=white font_bold=no font_family=mono font_italic=no font_size=40 html=yes show_if=True text="BLOC 1<br /><br />Vous allez maintenant faire le premier bloc.<br /><br />Suivez les consignes affichées à l'écran.<br /><br />Appuyez sur ESPACE pour commencer." x=0 y=0 z_index=0
+
+define sketchpad intro_bloc2
+	set duration 0
+	set description "Affiche les stimuli"
+	draw textline center=1 color=white font_bold=no font_family=mono font_italic=no font_size=40 html=yes show_if=True text="BLOC 2<br /><br />Vous allez maintenant faire le deuxième bloc.<br /><br />Suivez les consignes affichées à l'écran.<br /><br />Appuyez sur ESPACE pour commencer." x=0 y=0 z_index=0
+
+define sketchpad pause
+	set duration 2000
+	set description "Affiche les stimuli"
+	draw textline center=1 color=white font_bold=no font_family=mono font_italic=no font_size=18 html=yes show_if=True text=REPOS x=0 y=-160 z_index=0
+	draw textline center=1 color=white font_bold=no font_family=mono font_italic=no font_size=18 html=yes show_if=True text="Trial [trial_num_display] / [total_trials]" x=0 y=-32 z_index=0
+
+define sketchpad pause_2
+	set duration 2000
+	set description "Affiche les stimuli"
+	draw textline center=1 color=white font_bold=no font_family=mono font_italic=no font_size=18 html=yes show_if=True text=REPOS x=0 y=-160 z_index=0
+	draw textline center=1 color=white font_bold=no font_family=mono font_italic=no font_size=18 html=yes show_if=True text="Trial [trial_num_display] / [total_trials]" x=0 y=-32 z_index=0
+
+define sketchpad pause_between_blocs
+	set duration 0
+	set description "Affiche les stimuli"
+	draw textline center=1 color=white font_bold=no font_family=mono font_italic=no font_size=48 html=yes show_if=True text="FIN DU BLOC 1<br /><br />Vous pouvez vous reposer quelques instants.<br /><br />Le bloc 2 va commencer.<br /><br />Appuyez sur ESPACE quand vous êtes prêt." x=0 y=0 z_index=0
+
+define inline_script send_marker_bloc1
+	set description "Exécute du code Python"
+	___run__
+	import socket
+	
+	# Récupérer la condition du trial actuel dans le bloc 1
+	condition = var.bloc1_trials[var.count_bloc1_loop - 1]  # count_trial_sequence = compteur OpenSesame dans la loop
+	
+	# Préparer le texte de la consigne
+	if condition == 'mouvement_reel_droit':
+	    consigne = "LEVEZ LE BRAS DROIT"
+	    consigne_courte = "Mouvement réel - Bras droit"
+	elif condition == 'mouvement_reel_gauche':
+	    consigne = "LEVEZ LE BRAS GAUCHE"
+	    consigne_courte = "Mouvement réel - Bras gauche"
+	elif condition == 'imagerie_droit':
+	    consigne = "IMAGINEZ LEVER LE BRAS DROIT"
+	    consigne_courte = "Imagerie - Bras droit"
+	elif condition == 'imagerie_gauche':
+	    consigne = "IMAGINEZ LEVER LE BRAS GAUCHE"
+	    consigne_courte = "Imagerie - Bras gauche"
+	
+	# Enregistrer dans les variables OpenSesame
+	var.consigne = consigne
+	var.consigne_courte = consigne_courte
+	var.condition = condition
+	var.trial_num_display = var.current_trial_num + 1
+	var.bloc_num = 1
+	
+	# Envoyer le marqueur au script Wii Board
+	if wii_socket:
+	    try:
+	        marker = f"TRIAL:{var.current_trial_num + 1};BLOC:1;CONDITION:{condition}\n"
+	        wii_socket.send(marker.encode('utf-8'))
+	        print(f"[BLOC 1 - Trial {var.current_trial_num + 1}/{var.total_trials}] {consigne_courte}")
+	    except Exception as e:
+	        print(f"❌ Erreur envoi marqueur: {e}")
+	
+	# Incrémenter le compteur global
+	var.current_trial_num += 1
+	__end__
+	___prepare__
+	var.consigne = "..."
+	__end__
+
+define inline_script send_marker_bloc2
+	set description "Exécute du code Python"
+	___run__
+	import socket
+	
+	# Récupérer la condition du trial actuel dans le bloc 2
+	condition = var.bloc2_trials[var.count_bloc2_loop - 1]
+	# Préparer le texte de la consigne
+	if condition == 'mouvement_reel_droit':
+	    consigne = "LEVEZ LE BRAS DROIT"
+	    consigne_courte = "Mouvement réel - Bras droit"
+	elif condition == 'mouvement_reel_gauche':
+	    consigne = "LEVEZ LE BRAS GAUCHE"
+	    consigne_courte = "Mouvement réel - Bras gauche"
+	elif condition == 'imagerie_droit':
+	    consigne = "IMAGINEZ LEVER LE BRAS DROIT"
+	    consigne_courte = "Imagerie - Bras droit"
+	elif condition == 'imagerie_gauche':
+	    consigne = "IMAGINEZ LEVER LE BRAS GAUCHE"
+	    consigne_courte = "Imagerie - Bras gauche"
+	
+	# Enregistrer dans les variables OpenSesame
+	var.consigne = consigne
+	var.consigne_courte = consigne_courte
+	var.condition = condition
+	var.trial_num_display = var.current_trial_num + 1
+	var.bloc_num = 2
+	
+	# Envoyer le marqueur au script Wii Board
+	if wii_socket:
+	    try:
+	        marker = f"TRIAL:{var.current_trial_num + 1};BLOC:2;CONDITION:{condition}\n"
+	        wii_socket.send(marker.encode('utf-8'))
+	        print(f"[BLOC 2 - Trial {var.current_trial_num + 1}/{var.total_trials}] {consigne_courte}")
+	    except Exception as e:
+	        print(f"❌ Erreur envoi marqueur: {e}")
+	
+	# Incrémenter le compteur global
+	var.current_trial_num += 1
+	__end__
+	___prepare__
+	var.consigne = "..."
+	__end__
+
+define keyboard_response start_bloc1
+	set timeout infinite
+	set flush yes
+	set event_type keypress
+	set duration keypress
+	set description "Collecte les réponses du clavier"
+	set allowed_responses SPACE
+
+define keyboard_response start_bloc2
+	set timeout infinite
+	set flush yes
+	set event_type keypress
+	set duration keypress
+	set description "Collecte les réponses du clavier"
+	set allowed_responses SPACE
+
+define sequence trial_sequence
+	set flush_keyboard yes
+	set description "Lance un certain nombre d'éléments en séquence"
+	run send_marker_bloc1 True
+	run instruction True
+	run execute True
+	run pause True
+
+define sequence trial_sequence_2
+	set flush_keyboard yes
+	set description "Lance un certain nombre d'éléments en séquence"
+	run send_marker_bloc2 True
+	run instructions True
+	run executing True
+	run pause_2 True
+
+define keyboard_response wait_start
+	set timeout infinite
+	set flush yes
+	set event_type keypress
+	set duration keypress
+	set description "Collecte les réponses du clavier"
+	set allowed_responses SPACE
+
+define sketchpad welcome
+	set start_response_interval no
+	set reset_variables no
+	set duration keypress
+	set description "Affiche les stimuli"
+	draw textline center=1 color=white font_bold=no font_family=serif font_italic=no font_size=32 html=yes show_if=True text="OpenSesame 4.1 <i>Neonatal Nightingale</i>" x=0 y=0 z_index=0
+
+define sketchpad welcome_sketchpad
+	set duration 0
+	set description "Affiche les stimuli"
+	draw textline center=1 color=white font_bold=no font_family=mono font_italic=no font_size=18 html=yes show_if=True text="Hello ! Appuyez sur espace pour continuer" x=0 y=0 z_index=0
+

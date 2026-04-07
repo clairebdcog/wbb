@@ -1,0 +1,367 @@
+---
+API: 3
+OpenSesame: 4.1.8
+Platform: posix
+---
+set width 1024
+set title "Expérience Mouvement & Imagerie"
+set subject_parity even
+set subject_nr 0
+set start experiment
+set sound_sample_size -16
+set sound_freq 48000
+set sound_channels 2
+set sound_buf_size 1024
+set sampler_backend legacy
+set round_decimals 2
+set mouse_backend legacy
+set keyboard_backend legacy
+set height 768
+set fullscreen no
+set form_clicks no
+set foreground white
+set font_underline no
+set font_size 18
+set font_italic False
+set font_family mono
+set font_bold False
+set experiment_path "/home/utilisateur/Bureau"
+set disable_garbage_collection True
+set description "Expérience CoP - Mouvement réel vs Imagerie motrice (80 essais, blocs de 5)"
+set color_backend legacy
+set clock_backend legacy
+set canvas_backend legacy
+set background "#3d3846"
+
+define sequence experiment
+	set flush_keyboard yes
+	set description "Séquence principale"
+	run init_experiment True
+	run welcome_sketchpad True
+	run wait_start True
+	run main_loop True
+	run end_screen True
+	run cleanup True
+
+define inline_script init_experiment
+	set description "Initialisation : 80 essais en blocs de 5, alternance randomisée faire/imaginer"
+	___run__
+	import socket
+	import random
+
+	participant_id = var.subject_nr
+
+	# -------------------------------------------------------
+	# Construction des 80 essais groupés en blocs de 5
+	# 16 blocs au total : 8 "faire" + 8 "imaginer"
+	# Au sein de chaque bloc, alternance droit/gauche équilibrée
+	# -------------------------------------------------------
+
+	def make_block(block_type):
+	    """Génère un bloc de 5 essais pour un type donné (faire ou imaginer)."""
+	    if block_type == 'faire':
+	        # 3 d'un côté, 2 de l'autre — tiré au sort
+	        sides = ['droit', 'droit', 'droit', 'gauche', 'gauche']
+	        if random.random() < 0.5:
+	            sides = ['gauche', 'gauche', 'gauche', 'droit', 'droit']
+	        random.shuffle(sides)
+	        return [f'faire_{s}' for s in sides]
+	    else:  # imaginer
+	        sides = ['droit', 'droit', 'droit', 'gauche', 'gauche']
+	        if random.random() < 0.5:
+	            sides = ['gauche', 'gauche', 'gauche', 'droit', 'droit']
+	        random.shuffle(sides)
+	        return [f'imaginer_{s}' for s in sides]
+
+	# 16 blocs alternés, ordre randomisé
+	block_types = ['faire'] * 8 + ['imaginer'] * 8
+	random.shuffle(block_types)
+
+	# Construire la liste complète des 80 essais avec métadonnées
+	all_trials = []
+	for bloc_idx, btype in enumerate(block_types):
+	    trials_in_block = make_block(btype)
+	    for trial_in_block, condition in enumerate(trials_in_block):
+	        global_trial_num = bloc_idx * 5 + trial_in_block + 1  # 1-based
+	        all_trials.append({
+	            'global_num':     global_trial_num,
+	            'bloc_num':       bloc_idx + 1,          # 1-based
+	            'bloc_type':      btype,
+	            'trial_in_bloc':  trial_in_block + 1,    # 1-based, 1..5
+	            'condition':      condition,
+	        })
+
+	var.all_trials   = all_trials
+	var.total_trials = len(all_trials)   # 80
+	var.total_blocs  = 16
+	var.trial_index  = 0                 # index courant dans all_trials
+
+	# Connexion au script Wii Board
+	try:
+	    wii_socket = socket.socket(socket.AF_INET, socket.SOCK_STREAM)
+	    wii_socket.connect(('localhost', 12345))
+	    print("✓ Connecté au script Wii Board")
+	except Exception as e:
+	    print(f"❌ Erreur connexion Wii Board: {e}")
+	    print("VÉRIFIEZ que le script Python est bien lancé AVANT OpenSesame!")
+	    wii_socket = None
+
+	# Variables d'affichage initiales
+	var.consigne           = "En attente..."
+	var.consigne_courte    = ""
+	var.condition          = ""
+	var.trial_num_display  = 0
+	var.bloc_num_display   = 0
+	var.bloc_type_display  = ""
+
+	print(f"\n✓ EXPÉRIENCE INITIALISÉE:")
+	print(f"  Participant : {participant_id}")
+	print(f"  Total essais: {var.total_trials}")
+	print(f"  Blocs       : {var.total_blocs} blocs de 5 essais")
+	print(f"  Ordre blocs : {' | '.join(block_types)}\n")
+	__end__
+	set _prepare ""
+
+define loop main_loop
+	set source table
+	set repeat 1
+	set order sequential
+	set description "Boucle principale sur 80 essais"
+	set cycles 80
+	set continuous no
+	set break_if_on_first yes
+	set break_if False
+	setcycle 0 cycle_index 0
+	setcycle 1 cycle_index 1
+	setcycle 2 cycle_index 2
+	setcycle 3 cycle_index 3
+	setcycle 4 cycle_index 4
+	setcycle 5 cycle_index 5
+	setcycle 6 cycle_index 6
+	setcycle 7 cycle_index 7
+	setcycle 8 cycle_index 8
+	setcycle 9 cycle_index 9
+	setcycle 10 cycle_index 10
+	setcycle 11 cycle_index 11
+	setcycle 12 cycle_index 12
+	setcycle 13 cycle_index 13
+	setcycle 14 cycle_index 14
+	setcycle 15 cycle_index 15
+	setcycle 16 cycle_index 16
+	setcycle 17 cycle_index 17
+	setcycle 18 cycle_index 18
+	setcycle 19 cycle_index 19
+	setcycle 20 cycle_index 20
+	setcycle 21 cycle_index 21
+	setcycle 22 cycle_index 22
+	setcycle 23 cycle_index 23
+	setcycle 24 cycle_index 24
+	setcycle 25 cycle_index 25
+	setcycle 26 cycle_index 26
+	setcycle 27 cycle_index 27
+	setcycle 28 cycle_index 28
+	setcycle 29 cycle_index 29
+	setcycle 30 cycle_index 30
+	setcycle 31 cycle_index 31
+	setcycle 32 cycle_index 32
+	setcycle 33 cycle_index 33
+	setcycle 34 cycle_index 34
+	setcycle 35 cycle_index 35
+	setcycle 36 cycle_index 36
+	setcycle 37 cycle_index 37
+	setcycle 38 cycle_index 38
+	setcycle 39 cycle_index 39
+	setcycle 40 cycle_index 40
+	setcycle 41 cycle_index 41
+	setcycle 42 cycle_index 42
+	setcycle 43 cycle_index 43
+	setcycle 44 cycle_index 44
+	setcycle 45 cycle_index 45
+	setcycle 46 cycle_index 46
+	setcycle 47 cycle_index 47
+	setcycle 48 cycle_index 48
+	setcycle 49 cycle_index 49
+	setcycle 50 cycle_index 50
+	setcycle 51 cycle_index 51
+	setcycle 52 cycle_index 52
+	setcycle 53 cycle_index 53
+	setcycle 54 cycle_index 54
+	setcycle 55 cycle_index 55
+	setcycle 56 cycle_index 56
+	setcycle 57 cycle_index 57
+	setcycle 58 cycle_index 58
+	setcycle 59 cycle_index 59
+	setcycle 60 cycle_index 60
+	setcycle 61 cycle_index 61
+	setcycle 62 cycle_index 62
+	setcycle 63 cycle_index 63
+	setcycle 64 cycle_index 64
+	setcycle 65 cycle_index 65
+	setcycle 66 cycle_index 66
+	setcycle 67 cycle_index 67
+	setcycle 68 cycle_index 68
+	setcycle 69 cycle_index 69
+	setcycle 70 cycle_index 70
+	setcycle 71 cycle_index 71
+	setcycle 72 cycle_index 72
+	setcycle 73 cycle_index 73
+	setcycle 74 cycle_index 74
+	setcycle 75 cycle_index 75
+	setcycle 76 cycle_index 76
+	setcycle 77 cycle_index 77
+	setcycle 78 cycle_index 78
+	setcycle 79 cycle_index 79
+	run trial_sequence True
+
+define sequence trial_sequence
+	set flush_keyboard yes
+	set description "Séquence d'un essai"
+	run bloc_intro_check True
+	run send_marker True
+	run instruction_screen True
+	run action_screen True
+	run repos_screen True
+
+define inline_script bloc_intro_check
+	set description "Affiche une page de transition au début de chaque nouveau bloc"
+	___run__
+	t = var.all_trials[var.trial_index]
+
+	# Déterminer si on est au début d'un nouveau bloc (trial_in_bloc == 1)
+	if t['trial_in_bloc'] == 1:
+	    bloc_num  = t['bloc_num']
+	    bloc_type = t['bloc_type']
+
+	    if bloc_type == 'faire':
+	        titre_bloc = f"BLOC {bloc_num} / {var.total_blocs}  —  MOUVEMENT RÉEL"
+	        detail_bloc = "Dans ce bloc, vous allez <b>effectuer</b> les mouvements demandés."
+	    else:
+	        titre_bloc = f"BLOC {bloc_num} / {var.total_blocs}  —  IMAGERIE MOTRICE"
+	        detail_bloc = "Dans ce bloc, vous allez <b>imaginer</b> les mouvements demandés\nsans bouger réellement."
+
+	    # Afficher la page de transition
+	    c = Canvas()
+	    c.set_font(style='bold', size=36)
+	    c.text(titre_bloc, y=-100)
+	    c.set_font(size=22)
+	    c.text(detail_bloc, y=0, html=True)
+	    c.set_font(size=18)
+	    c.text("Appuyez sur ESPACE pour commencer ce bloc.", y=120)
+	    c.show()
+	    keyboard.get_key(keylist=['space'], timeout=None)
+	__end__
+	set _prepare ""
+
+define inline_script send_marker
+	set description "Envoie le marqueur au script Wii Board et met à jour les variables d'affichage"
+	___run__
+	t = var.all_trials[var.trial_index]
+
+	condition     = t['condition']
+	bloc_num      = t['bloc_num']
+	global_num    = t['global_num']
+	bloc_type     = t['bloc_type']
+	trial_in_bloc = t['trial_in_bloc']
+
+	# Construire la consigne affichée
+	if condition == 'faire_droit':
+	    consigne       = "LEVEZ LE BRAS DROIT"
+	    consigne_courte = "Faire — Bras droit"
+	elif condition == 'faire_gauche':
+	    consigne       = "LEVEZ LE BRAS GAUCHE"
+	    consigne_courte = "Faire — Bras gauche"
+	elif condition == 'imaginer_droit':
+	    consigne       = "IMAGINEZ LEVER LE BRAS DROIT"
+	    consigne_courte = "Imaginer — Bras droit"
+	elif condition == 'imaginer_gauche':
+	    consigne       = "IMAGINEZ LEVER LE BRAS GAUCHE"
+	    consigne_courte = "Imaginer — Bras gauche"
+	else:
+	    consigne       = condition
+	    consigne_courte = condition
+
+	# Variables pour les sketchpads
+	var.consigne          = consigne
+	var.consigne_courte   = consigne_courte
+	var.condition         = condition
+	var.trial_num_display = global_num
+	var.bloc_num_display  = bloc_num
+	var.bloc_type_display = bloc_type
+	var.trial_in_bloc     = trial_in_bloc
+
+	# Envoi du marqueur au script Python
+	if wii_socket:
+	    try:
+	        marker = f"TRIAL:{global_num};BLOC:{bloc_num};CONDITION:{condition}\n"
+	        wii_socket.send(marker.encode('utf-8'))
+	        print(f"[B{bloc_num}/{var.total_blocs} T{trial_in_bloc}/5 — #{global_num}/{var.total_trials}] {consigne_courte}")
+	    except Exception as e:
+	        print(f"❌ Erreur envoi marqueur: {e}")
+
+	var.trial_index += 1
+	__end__
+	___prepare__
+	var.consigne = "..."
+	__end__
+
+define sketchpad instruction_screen
+	set duration 2000
+	set description "Affiche la consigne du trial (2 s)"
+	draw textline center=1 color=white font_bold=yes font_family=mono font_italic=no font_size=28 html=yes show_if=True text="[consigne]" x=0 y=0 z_index=0
+	draw textline center=1 color="#aaaaaa" font_bold=no font_family=mono font_italic=no font_size=16 html=yes show_if=True text="Essai [trial_num_display] / [total_trials]  |  Bloc [bloc_num_display] / [total_blocs]  (essai [trial_in_bloc]/5)" x=0 y=120 z_index=0
+
+define sketchpad action_screen
+	set duration 4000
+	set description "Phase d'action : faire ou imaginer (4 s)"
+	draw textline center=1 color=green font_bold=yes font_family=mono font_italic=no font_size=36 html=yes show_if=True text="[consigne]" x=0 y=0 z_index=0
+	draw textline center=1 color="#aaaaaa" font_bold=no font_family=mono font_italic=no font_size=16 html=yes show_if=True text="Essai [trial_num_display] / [total_trials]" x=0 y=160 z_index=0
+
+define sketchpad repos_screen
+	set duration 2000
+	set description "Phase de repos entre les essais (2 s)"
+	draw textline center=1 color=white font_bold=no font_family=mono font_italic=no font_size=30 html=yes show_if=True text="REPOS" x=0 y=-60 z_index=0
+	draw textline center=1 color="#aaaaaa" font_bold=no font_family=mono font_italic=no font_size=16 html=yes show_if=True text="Essai [trial_num_display] / [total_trials]  |  Bloc [bloc_num_display] / [total_blocs]" x=0 y=80 z_index=0
+
+define sketchpad welcome_sketchpad
+	set duration 0
+	set description "Écran d'accueil"
+	draw textline center=1 color=white font_bold=yes font_family=mono font_italic=no font_size=32 html=yes show_if=True text="EXPÉRIENCE IMAGERIE MOTRICE" x=0 y=-100 z_index=0
+	draw textline center=1 color=white font_bold=no font_family=mono font_italic=no font_size=20 html=yes show_if=True text="80 essais — 16 blocs de 5<br /><br />Vous alternerez entre des blocs où vous effectuez<br />réellement les mouvements et des blocs où vous les imaginez.<br /><br />Appuyez sur ESPACE pour commencer." x=0 y=60 z_index=0
+
+define keyboard_response wait_start
+	set timeout infinite
+	set flush yes
+	set event_type keypress
+	set duration keypress
+	set description "Attente ESPACE pour lancer"
+	set allowed_responses SPACE
+
+define sketchpad end_screen
+	set duration 0
+	set description "Écran de fin"
+	draw textline center=1 color=white font_bold=yes font_family=mono font_italic=no font_size=36 html=yes show_if=True text="EXPÉRIENCE TERMINÉE" x=0 y=-60 z_index=0
+	draw textline center=1 color=white font_bold=no font_family=mono font_italic=no font_size=22 html=yes show_if=True text="Merci pour votre participation !<br /><br />Appuyez sur ESPACE." x=0 y=60 z_index=0
+
+define keyboard_response end_wait
+	set timeout infinite
+	set flush yes
+	set event_type keypress
+	set duration keypress
+	set description "Attente ESPACE fin"
+	set allowed_responses SPACE
+
+define inline_script cleanup
+	set description "Fermeture propre de la connexion Wii Board"
+	___run__
+	if wii_socket:
+	    try:
+	        wii_socket.close()
+	        print("✓ Connexion Wii Board fermée")
+	    except:
+	        pass
+
+	print(f"\n✓✓✓ EXPÉRIENCE TERMINÉE ✓✓✓")
+	print(f"{var.trial_index} essais effectués sur {var.total_trials}")
+	print(f"Participant {var.subject_nr}")
+	__end__
+	set _prepare ""
